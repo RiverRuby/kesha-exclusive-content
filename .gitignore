@@ -1,0 +1,8 @@
+.DS_Store
+.next/
+.playwright-mcp/
+node_modules/
+*.log
+kesha-start.png
+kesha-open.png
+mobile-*.png

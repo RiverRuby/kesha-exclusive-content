@@ -1,0 +1,500 @@
+:root {
+  --bg: oklch(0.11 0.008 340);
+  --surface: oklch(0.16 0.008 340);
+  --surface-light: oklch(0.21 0.008 340);
+  --surface-hover: oklch(0.25 0.008 340);
+  --text: oklch(0.93 0.008 340);
+  --text-dim: oklch(0.70 0.01 340);
+  --muted: oklch(0.50 0.01 340);
+  --pink: oklch(0.72 0.19 340);
+  --pink-dim: oklch(0.50 0.14 340);
+  --pink-glow: oklch(0.72 0.22 340);
+  --shadow: oklch(0.05 0.01 340 / 0.5);
+  --glow: oklch(0.72 0.19 340 / 0.15);
+  --fold: oklch(0.70 0.01 340 / 0.34);
+  --crane-path: polygon(
+    33.9% 28.5%,
+    35.2% 29.6%,
+    47.7% 44.9%,
+    51.4% 48.8%,
+    53.0% 47.6%,
+    59.7% 52.9%,
+    60.4% 52.2%,
+    72.1% 31.3%,
+    72.1% 32.2%,
+    66.6% 50.6%,
+    67.3% 51.3%,
+    84.6% 40.7%,
+    85.3% 40.7%,
+    69.1% 57.1%,
+    66.6% 57.5%,
+    64.1% 59.1%,
+    61.3% 68.8%,
+    52.3% 67.4%,
+    46.5% 74.4%,
+    45.2% 75.5%,
+    42.9% 73.2%,
+    42.4% 73.4%,
+    41.2% 72.3%,
+    25.6% 52.5%,
+    24.6% 52.9%,
+    17.3% 59.6%,
+    17.3% 59.1%,
+    24.2% 49.2%,
+    28.8% 49.2%,
+    38.2% 56.6%,
+    39.2% 55.9%,
+    33.6% 28.7%
+  );
+  --open-path: polygon(
+    0% 0%,
+    12.5% 0%,
+    25% 0%,
+    37.5% 0%,
+    50% 0%,
+    62.5% 0%,
+    75% 0%,
+    87.5% 0%,
+    100% 0%,
+    100% 12.5%,
+    100% 25%,
+    100% 37.5%,
+    100% 50%,
+    100% 62.5%,
+    100% 75%,
+    100% 87.5%,
+    100% 100%,
+    87.5% 100%,
+    75% 100%,
+    62.5% 100%,
+    50% 100%,
+    37.5% 100%,
+    25% 100%,
+    12.5% 100%,
+    0% 100%,
+    0% 87.5%,
+    0% 75%,
+    0% 62.5%,
+    0% 50%,
+    0% 37.5%,
+    0% 25%,
+    0% 12.5%
+  );
+  --font-brand: "Cooper Black", "cooper-black-std", serif;
+  --ease-fold: cubic-bezier(0.78, 0, 0.16, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--font-body, "Rubik", sans-serif);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+.stage-shell {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: clamp(18px, 5vw, 64px);
+}
+
+.stage-shell::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    radial-gradient(circle at 50% 118%, oklch(0.72 0.19 340 / 0.12), transparent 38%),
+    linear-gradient(90deg, oklch(1 0 0 / 0.03) 1px, transparent 1px),
+    linear-gradient(0deg, oklch(1 0 0 / 0.02) 1px, transparent 1px);
+  background-size: auto, 92px 92px, 92px 92px;
+  pointer-events: none;
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: min(92vw, 760px);
+  min-height: calc(100svh - clamp(36px, 10vw, 128px));
+  grid-template-rows: minmax(300px, 1fr) auto;
+  align-items: center;
+  justify-items: center;
+  gap: clamp(16px, 3svh, 28px);
+}
+
+.reveal-plane {
+  position: relative;
+  width: min(86vw, 60svh, 640px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  filter: drop-shadow(0 22px 28px var(--shadow)) drop-shadow(0 0 40px var(--glow));
+  transform: translateY(10px) scale(0.92);
+  transform-origin: center;
+  cursor: pointer;
+  transition:
+    filter 1500ms var(--ease-fold),
+    transform 1500ms var(--ease-fold);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reveal-plane:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 10px;
+}
+
+.content-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  background: var(--surface);
+  clip-path: var(--crane-path);
+  opacity: 0;
+  z-index: 1;
+  transition:
+    opacity 360ms ease,
+    clip-path 1500ms var(--ease-fold),
+    border-radius 1500ms var(--ease-fold),
+    transform 1500ms var(--ease-fold);
+  will-change: opacity, clip-path, transform;
+}
+
+.content-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  transition:
+    opacity 760ms ease 120ms,
+    transform 1500ms var(--ease-fold);
+}
+
+.crane-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 1;
+  transform: translateY(8%) scale(1.18);
+  z-index: 3;
+  transform-origin: center bottom;
+  transition:
+    opacity 650ms ease 420ms,
+    transform 1500ms var(--ease-fold),
+    filter 1500ms var(--ease-fold);
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+
+.fold-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.72;
+  transform: translateY(8%) scale(1.18);
+  z-index: 4;
+  transform-origin: center bottom;
+  transition:
+    opacity 520ms ease,
+    transform 1500ms var(--ease-fold);
+  pointer-events: none;
+}
+
+.fold-lines path {
+  fill: none;
+  stroke: var(--fold);
+  stroke-width: 0.34;
+  vector-effect: non-scaling-stroke;
+}
+
+.paper-grain {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, oklch(1 0 0 / 0.18), transparent 32%, oklch(0 0 0 / 0.13)),
+    repeating-linear-gradient(86deg, oklch(1 0 0 / 0.08) 0 1px, transparent 1px 7px);
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  transition: opacity 900ms ease 460ms;
+  pointer-events: none;
+}
+
+.watermark {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  left: 18px;
+  display: flex;
+  justify-content: center;
+  padding: 10px 14px;
+  color: var(--text);
+  background: oklch(0.11 0.008 340 / 0.65);
+  border: 1px solid oklch(0.72 0.19 340 / 0.25);
+  border-radius: 999px;
+  font-family: var(--font-brand);
+  font-size: clamp(0.66rem, 1.8vw, 0.84rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 520ms ease 820ms,
+    transform 620ms var(--ease-fold) 820ms;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.controls {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: min(100%, 520px);
+  text-align: center;
+  padding-bottom: clamp(24px, 6svh, 64px);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--pink);
+  font-family: var(--font-body, "Rubik", sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-display, "Bricolage Grotesque", sans-serif);
+  font-size: clamp(2.6rem, 8vw, 5.8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+}
+
+.supporting {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--text-dim);
+  font-family: var(--font-body, "Rubik", sans-serif);
+  font-size: clamp(0.95rem, 2vw, 1.08rem);
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+.download-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 22px;
+  color: var(--bg);
+  background: var(--pink);
+  border: 1px solid oklch(0.72 0.19 340 / 0.4);
+  border-radius: 999px;
+  font-family: var(--font-display, "Bricolage Grotesque", sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  box-shadow: 0 10px 24px oklch(0.72 0.19 340 / 0.15);
+  cursor: pointer;
+}
+
+.download-link:hover {
+  background: var(--pink-glow);
+  box-shadow: 0 10px 32px oklch(0.72 0.22 340 / 0.25);
+}
+
+.stage.is-open .reveal-plane {
+  filter: drop-shadow(0 28px 32px var(--shadow)) drop-shadow(0 0 48px var(--glow));
+  transform: translateY(0) scale(1);
+  cursor: pointer;
+}
+
+.stage.is-open .content-layer {
+  background: var(--surface);
+  clip-path: var(--open-path);
+  border-radius: 3px;
+  opacity: 1;
+}
+
+.stage.is-open .content-image {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.stage.is-open .crane-layer {
+  opacity: 0;
+  transform: translateY(0) scale(1);
+  filter: saturate(0.86) brightness(1.12);
+}
+
+.stage.is-open .fold-lines {
+  opacity: 0;
+  transform: translateY(0) scale(1);
+}
+
+.stage.is-open .paper-grain,
+.stage.is-open .watermark {
+  opacity: 1;
+}
+
+.stage.is-open .watermark {
+  transform: translateY(0);
+}
+
+@media (max-width: 700px) {
+  body {
+    overflow: hidden;
+  }
+
+  .stage-shell {
+    align-items: stretch;
+    padding: 14px 14px calc(120px + env(safe-area-inset-bottom));
+  }
+
+  .stage {
+    width: 100%;
+    min-height: calc(100svh - 32px - env(safe-area-inset-bottom));
+    grid-template-rows: minmax(310px, 1fr) auto;
+    align-content: center;
+    gap: 14px;
+  }
+
+  .reveal-plane {
+    width: min(90vw, calc(100svh - 250px), 420px);
+    min-width: 300px;
+    transform: translateY(4px) scale(1);
+  }
+
+  .crane-layer {
+    transform: translateY(8%) scale(1.16);
+  }
+
+  .fold-lines {
+    display: none;
+  }
+
+  .controls {
+    gap: 8px;
+    width: min(100%, 360px);
+  }
+
+  .eyebrow {
+    font-size: 0.64rem;
+    letter-spacing: 0.2em;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 16vw, 4.5rem);
+  }
+
+  .supporting {
+    max-width: 30ch;
+    font-size: 0.98rem;
+    line-height: 1.4;
+  }
+
+  .watermark {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    padding: 9px 12px;
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+  }
+
+  .download-link {
+    min-width: 190px;
+    min-height: 48px;
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 380px) {
+  .stage {
+    grid-template-rows: minmax(280px, 1fr) auto;
+  }
+
+  .reveal-plane {
+    width: min(90vw, calc(100svh - 230px), 380px);
+    min-width: 270px;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 15vw, 3.6rem);
+  }
+
+  .supporting {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-height: 700px) and (max-width: 700px) {
+  .stage {
+    grid-template-rows: minmax(240px, 1fr) auto;
+    gap: 10px;
+  }
+
+  .reveal-plane {
+    width: min(86vw, calc(100svh - 220px), 360px);
+    min-width: 250px;
+  }
+
+  .supporting {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
